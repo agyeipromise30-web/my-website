@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W3 Assistance AI</title>
+    <style>
+        /* CSS for styling the mini AI interface */
+        *{
+            padding: 0;
+           margin: 0;
+        }
+        body{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .navbar{
+  background: greenyellow;
+  height: 30px;
+  position: sticky;
+  top: 0px;
+  row-gap: 10px;
+}
+.navbar a{
+  margin: 10px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: green;
+}
+.navbar a:hover{
+  background: white;
+}
+.navbar a:after{
+  background: greenyellow;
+}   
+
+        .container{
+            background: #fff;
+            box-shadow: 0 8px 4px 3px  lightgreen; 
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #answer {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        #loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+        <div class="navbar">
+      <b>
+            <a href="index.html">home</a>
+            <a href="lesson.html">lessons</a>
+            <a href="ai.html">super AI</a>
+            <a href="about.html">about us</a>
+      </b>
+  <!--end of heading and navbars-->
+    </div>
+        <br /><br /><br /><br /><br />
+    <div class="container">
+        <h1>W3 Assistance AI</h1>
+        <input type="text" id="question" placeholder="Ask me anything...">
+        <button onclick="searchDuckDuckGo()">Get Answer</button>
+        <div id="loading">Thinking...</div>
+        <div id="answer"></div>
+    </div>
+
+    <script>
+        // JavaScript for fetching DuckDuckGo API and displaying answer
+        async function searchDuckDuckGo() {
+            const question = document.getElementById('question').value.trim();
+            if (!question) {
+                alert('Please enter a question!');
+                return;
+            }
+
+            const loading = document.getElementById('loading');
+            const answerDiv = document.getElementById('answer');
+            answerDiv.innerHTML = ''; // Clear previous answer
+            loading.style.display = 'block'; // Show loading
+
+            try {
+                // Use DuckDuckGo's Instant Answers API
+                const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(question)}&format=json&pretty=1`;
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+
+                // Extract the most relevant answer
+                let answer = '';
+                if (data.AbstractText) {
+                    answer = data.AbstractText;
+                } else if (data.Answer) {
+                    answer = data.Answer;
+                } else if (data.RelatedTopics && data.RelatedTopics.length > 0) {
+                    answer = data.RelatedTopics[0].Text;
+                } else {
+                    answer = 'Sorry, I couldn\'t find a good answer. Try rephrasing your question!';
+                }
+
+                // Display source if available
+                if (data.AbstractSource) {
+                    answer += `\n\nSource: \( {data.AbstractSource} ( \){data.AbstractURL})`;
+                }
+
+                answerDiv.innerHTML = answer;
+            } catch (error) {
+                answerDiv.innerHTML = `Error: ${error.message}`;
+            } finally {
+                loading.style.display = 'none'; // Hide loading
+            }
+        }
+    </script>
+</body>
+</html>

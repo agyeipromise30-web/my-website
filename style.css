@@ -1,0 +1,83 @@
+*{
+  padding: 0;
+  margin: 0;
+}
+.heading{
+  background: green;
+  display: flex;
+  gap: 8rem;
+  height: 2.5em;
+  position: sticky;
+  top: 0px;
+  
+}
+div h2{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: #fff;
+}
+.heading button{
+  height: 30px;
+  width: 50px; 
+  border-radius: 20px;
+  border: none;
+  background: lawngreen;
+  color: green;
+}
+div button:hover{
+  background: white;
+}
+.navbar{
+  background: greenyellow;
+  height: 30px;
+  position: sticky;
+  top: 2.5rem;
+  row-gap: 10px;
+}
+.navbar a{
+  margin: 15px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: green;
+}
+.navbar a:hover{
+  background: white;
+}
+.navbar a:after{
+  background: greenyellow;
+}
+/*main body styles*/
+.welcome-text{
+  color: green;
+}
+center h1{
+  color: green;
+  
+}
+div a button{
+  background: lawngreen;
+  color: green;
+  border: none;
+  height: 30px;
+  width: 67px;
+  border-radius: 1em;
+}
+.subscribe{
+  box-shadow: 5px 5px 5px 5px lightgreen;
+  border-radius: 1em;
+  height: 150px;
+  display: block;
+}
+div strong{
+  padding: 10px;
+  color: green;
+  font-size: 20px;
+}
+.footnote{
+  background: green;
+  height: 100px;
+}
+.footnote div h2{
+  padding: 10px;
+}
+.paragraph{
+}
